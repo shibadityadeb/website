@@ -34,6 +34,7 @@ import { ApiTag } from 'src/components/common/ApiTag'
 import { useCheckGrammar } from 'src/utils/useCheckGrammar'
 import { LATEST_VERSION, LATEST_VERSION_PATH } from 'src/LATEST_VERSION'
 import { getURLPathAliases } from 'src/utils/getURLPathAliases'
+import { useCopyButtonEnhancer } from 'src/utils/useCopyButtonEnhancer'
 
 export const getStaticPaths = async () => {
   const paths = allDocs
@@ -226,6 +227,7 @@ function findInTreeBFS(tree: TreeNode[], check: (node: TreeNode) => boolean): Tr
 const Page: FC<InferGetStaticPropsType<typeof getStaticProps>> = ({ doc, tree, breadcrumbs, childrenTree }) => {
   const router = useRouter()
   useLiveReload()
+  useCopyButtonEnhancer()
   const MDXContent = useMDXComponent(doc.body.code || '')
   let content = MDXContent && <MDXContent components={{ ...mdxComponents, ...injectedComponents(tree, router) }} />
   const checkGrammar = useCheckGrammar()

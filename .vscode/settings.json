@@ -1,9 +1,9 @@
 {
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
-    "source.organizeImports": false,
-    "source.fixAll": false,
-    "source.addMissingImports": true
+    "source.organizeImports": "never",
+    "source.fixAll": "never",
+    "source.addMissingImports": "explicit"
   },
   "files.exclude": {
     "**/.git": true,
